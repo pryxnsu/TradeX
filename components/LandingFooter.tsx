@@ -2,33 +2,50 @@ import Link from 'next/link';
 
 export default function LandingFooter() {
     return (
-        <footer className="w-full">
-            <div className="container mx-auto flex flex-col items-center justify-between gap-4 px-6 py-10 text-sm text-gray-500 md:flex-row">
+        <footer className="border-t border-white/[0.08]">
+            <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 px-6 py-8 text-xs text-zinc-500 sm:flex-row">
                 <div className="flex items-center gap-2">
-                    <span className="font-serif text-lg font-bold text-gray-900 italic">TradeX</span>
-                    <span className="mt-1">&copy; {new Date().getFullYear()}</span>
+                    <span className="font-medium text-zinc-200">
+                        Trade<span className="text-emerald-400">X</span>
+                    </span>
+                    <span aria-hidden="true">·</span>
+                    <span>&copy; {new Date().getFullYear()}</span>
                 </div>
 
-                <div className="font-medium text-gray-400">
+                <div>
                     Built by{' '}
-                    <Link
-                        href="https://x.com/pryxnsu"
+                    <a
+                        href="https://priyanshu.me"
                         target="_blank"
-                        className="text-gray-600 transition-colors hover:text-emerald-700"
+                        rel="noopener noreferrer"
+                        className="text-zinc-300 transition-colors hover:text-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
                     >
                         Priyanshu Kumar
-                    </Link>
+                    </a>
                 </div>
 
-                <div className="flex gap-6">
-                    <Link href="#" className="transition-colors hover:text-emerald-700">
-                        Terms
-                    </Link>
-                    <Link href="#" className="transition-colors hover:text-emerald-700">
-                        Privacy
-                    </Link>
-                    <Link href="#" className="transition-colors hover:text-emerald-700">
-                        Contact
+                <div className="flex items-center gap-5">
+                    <a
+                        href="https://github.com/pryxnsu/tradex-frontend"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="transition-colors hover:text-zinc-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
+                    >
+                        GitHub
+                    </a>
+                    <a
+                        href="https://x.com/pryxnsu"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="transition-colors hover:text-zinc-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
+                    >
+                        X
+                    </a>
+                    <Link
+                        href="/login"
+                        className="transition-colors hover:text-zinc-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
+                    >
+                        Sign in
                     </Link>
                 </div>
             </div>

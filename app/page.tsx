@@ -1,15 +1,19 @@
 import LandingNavbar from '@/components/LandingNavbar';
 import HeroSection from '@/components/HeroSection';
+import ArchitectureSection from '@/components/ArchitectureSection';
 import FeaturesSection from '@/components/FeaturesSection';
 import LandingFooter from '@/components/LandingFooter';
 
 export default function Home() {
     return (
-        <main className="min-h-screen bg-[#FAFCFB] selection:bg-emerald-100 selection:text-emerald-900">
+        <div className="min-h-screen bg-[#0D0D0D] text-zinc-100 [color-scheme:dark] selection:bg-emerald-500/25 selection:text-emerald-200">
             <LandingNavbar />
-            <HeroSection />
-            <FeaturesSection />
+            <main id="main-content" tabIndex={-1} className="outline-none">
+                <HeroSection />
+                <ArchitectureSection />
+                <FeaturesSection />
+            </main>
             <LandingFooter />
-        </main>
+        </div>
     );
 }

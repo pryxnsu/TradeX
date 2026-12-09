@@ -1,27 +1,50 @@
 import Link from 'next/link';
+import { ArrowUpRight } from 'lucide-react';
 
 export default function LandingNavbar() {
     return (
-        <nav className="animate-in fade-in slide-in-from-top-4 fixed top-6 right-0 left-0 z-50 flex justify-center px-4 duration-1000">
-            <div className="flex w-full max-w-6xl items-center justify-between rounded-full border border-slate-300/50 bg-white/80 px-8 py-3.5 transition-all">
+        <header className="sticky top-0 z-50 border-b border-white/[0.08] bg-[#0D0D0D]/85 backdrop-blur-md">
+            <nav
+                aria-label="Primary"
+                className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4"
+            >
                 <Link
                     href="/"
-                    className="group flex items-center gap-2 transition-transform duration-300 active:scale-95"
+                    className="text-base font-semibold tracking-tight text-white transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-400"
                 >
-                    <span className="font-serif text-2xl font-bold tracking-tight text-slate-900 italic transition-colors group-hover:text-emerald-600">
-                        TradeX
-                    </span>
+                    Trade<span className="text-emerald-400">X</span>
                 </Link>
 
-                <div className="flex items-center">
+                <div className="flex items-center gap-6 text-sm">
+                    <a
+                        href="#architecture"
+                        className="hidden text-zinc-400 transition-colors hover:text-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-400 sm:inline"
+                    >
+                        Architecture
+                    </a>
+                    <a
+                        href="https://github.com/pryxnsu/tradex-frontend"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hidden items-center gap-1 text-zinc-400 transition-colors hover:text-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-400 sm:inline-flex"
+                    >
+                        GitHub
+                        <ArrowUpRight className="size-3.5 text-zinc-500" aria-hidden="true" />
+                    </a>
                     <Link
                         href="/login"
-                        className="rounded-full bg-slate-900 px-6 py-2 text-sm font-medium text-white transition-all hover:-translate-y-0.5 hover:bg-emerald-800 hover:shadow-lg"
+                        className="text-zinc-300 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-400"
                     >
                         Sign in
                     </Link>
+                    <Link
+                        href="/webtrading"
+                        className="rounded-lg bg-zinc-100 px-3.5 py-1.5 text-xs font-medium text-zinc-950 transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
+                    >
+                        Launch
+                    </Link>
                 </div>
-            </div>
-        </nav>
+            </nav>
+        </header>
     );
 }
