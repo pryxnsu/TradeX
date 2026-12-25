@@ -18,15 +18,60 @@ const oswald = Oswald({
     subsets: ['latin'],
 });
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://tradex.priyanshu.me';
+
 export const metadata: Metadata = {
-    title: 'TradeX — Real-Time Distributed Trading Platform',
+    metadataBase: new URL(SITE_URL),
+    title: {
+        default: 'TradeX | Real-Time Distributed Trading Platform',
+        template: '%s · TradeX',
+    },
     description:
-        'A full-stack portfolio project featuring live WebSocket market streaming, Redis Pub/Sub fan-out, atomic order execution, and TradingView Lightweight Charts.',
+        'Live WebSocket market streaming, Redis Pub/Sub fan-out, TradingView Lightweight Charts, and atomic order execution across four decoupled services.',
+    keywords: [
+        'TradeX',
+        'trading platform',
+        'real-time streaming',
+        'WebSockets',
+        'Redis Pub/Sub',
+        'Lightweight Charts',
+        'Next.js',
+        'Hono',
+        'distributed systems',
+    ],
+    authors: [{ name: 'Priyanshu Kumar', url: 'https://priyanshu.me' }],
+    creator: 'Priyanshu Kumar',
+    alternates: {
+        canonical: '/',
+    },
     openGraph: {
-        title: 'TradeX — Real-Time Distributed Trading Platform',
-        description:
-            'Live market streaming, interactive charting, and atomic order execution across four decoupled services.',
         type: 'website',
+        locale: 'en_US',
+        url: '/',
+        siteName: 'TradeX',
+        title: 'TradeX | Real-Time Markets, Executed Atomically',
+        description:
+            'Live WebSocket quotes, Redis Pub/Sub streaming, and transactional order execution across four decoupled services.',
+        images: [
+            {
+                url: '/og-image.webp',
+                width: 2000,
+                height: 1166,
+                alt: 'TradeX — Real-time distributed trading platform preview',
+            },
+        ],
+    },
+    twitter: {
+        card: 'summary_large_image',
+        title: 'TradeX | Real-Time Markets, Executed Atomically',
+        description:
+            'Live WebSocket quotes, Redis Pub/Sub streaming, and transactional order execution across four decoupled services.',
+        creator: '@pryxnsu',
+        images: ['/og-image.webp'],
+    },
+    robots: {
+        index: true,
+        follow: true,
     },
 };
 
