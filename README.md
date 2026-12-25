@@ -18,7 +18,7 @@ Frontend (this repo)
 
 | Repository                                                   | Description                                                                                                                |
 | ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------- |
-| [Frontend](https://github.com/pryxnsu/tradex-frontend)       | User-facing web application                                                                                                |
+| [Frontend](https://github.com/pryxnsu/TradeX)       | User-facing web application                                                                                                |
 | [HTTP Server](https://github.com/pryxnsu/exness-http-server) | REST API server handling authentication, accounts, orders, and trading operations                                          |
 | [WebSocket Server](https://github.com/pryxnsu/exness-ws)     | Maintains client WebSocket connections and delivers real-time market updates                                               |
 | [Layer](https://github.com/pryxnsu/exness-layer)             | Fetches live market prices from Alpaca, publishes ticker updates via Redis Pub/Sub, and powers real-time data distribution |
