@@ -6,7 +6,7 @@ import LandingFooter from '@/components/LandingFooter';
 
 export default function Home() {
     return (
-        <div className="min-h-screen bg-[#0D0D0D] text-zinc-100 [color-scheme:dark] selection:bg-emerald-500/25 selection:text-emerald-200">
+        <div className="min-h-screen bg-[#08090A] text-[#F7F8F8] [color-scheme:dark] selection:bg-white/20 selection:text-white">
             <LandingNavbar />
             <main id="main-content" tabIndex={-1} className="outline-none">
                 <HeroSection />

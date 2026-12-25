@@ -129,12 +129,73 @@
     }
 }
 
+/* Linear × Resend obsidian precision utilities */
+.tx-obsidian-spotlight {
+    background:
+        radial-gradient(ellipse 65% 48% at 50% -10%, rgba(255, 255, 255, 0.085), transparent 65%),
+        radial-gradient(ellipse 40% 35% at 72% 8%, rgba(39, 166, 68, 0.06), transparent 70%);
+}
+
+.tx-fade-bottom {
+    mask-image: linear-gradient(to bottom, #000 58%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 58%, transparent 100%);
+}
+
+.tx-fade-edges {
+    mask-image:
+        linear-gradient(to bottom, #000 72%, transparent 100%),
+        linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%);
+    mask-composite: intersect;
+    -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+}
+
+.tx-top-specular {
+    background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.035) 0%,
+        rgba(255, 255, 255, 0.008) 45%,
+        transparent 100%
+    );
+}
+
 @media (prefers-reduced-motion: no-preference) {
+    @keyframes tradex-pulse {
+        0%,
+        100% {
+            opacity: 1;
+            transform: scale(1);
+        }
+        50% {
+            opacity: 0.4;
+            transform: scale(0.82);
+        }
+    }
+
+    @keyframes tradex-beam {
+        to {
+            stroke-dashoffset: -40;
+        }
+    }
+
+    .tx-pulse-dot {
+        animation: tradex-pulse 2.2s ease-in-out infinite;
+    }
+
+    .tx-beam-line {
+        stroke-dasharray: 6 14;
+        animation: tradex-beam 1.6s linear infinite;
+    }
+
+    .tx-beam-line-slow {
+        stroke-dasharray: 6 14;
+        animation: tradex-beam 2.4s linear infinite reverse;
+    }
+
     @supports ((animation-timeline: view()) and (animation-range: entry)) {
         @keyframes tradex-reveal {
             from {
-                opacity: 0.25;
-                transform: translateY(18px);
+                opacity: 0.35;
+                transform: translateY(14px);
             }
             to {
                 opacity: 1;
@@ -145,7 +206,7 @@
         .scroll-reveal {
             animation: tradex-reveal auto linear both;
             animation-timeline: view();
-            animation-range: entry 0% entry 35%;
+            animation-range: entry 0% entry 28%;
         }
     }
 }
